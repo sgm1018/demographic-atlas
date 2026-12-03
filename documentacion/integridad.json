@@ -1,0 +1,74 @@
+{
+  "datos/saldos-69767.json": {
+    "bytes": 1220550,
+    "sha256": "4209c054a5b28080e1ef881a731c9922891648d219809b0e5601a23b7ceea2b6"
+  },
+  "datos/poblacion-68065.json": {
+    "bytes": 257016,
+    "sha256": "9fc6ce392863d706844d3ace567b5617738c28b09f69d97a00006f9d05b30b7e"
+  },
+  "datos/provincias-edad-nacimiento-69765.json": {
+    "bytes": 497087,
+    "sha256": "5454a517def25bf7eed78aab596b13898a52787210164635897244425856412a"
+  },
+  "datos/capitales-exterior-nacimiento-nacionalidad.json": {
+    "bytes": 20150,
+    "sha256": "0d54b1e63a927cb736c3bf30170f31ad8d6f7f5e0add88d61a9d1c8eb5b6f06d"
+  },
+  "datos/grupos-edad-quinquenales.json": {
+    "bytes": 365,
+    "sha256": "bd76b973791bd09a0d0bedad92eeef3987dc742b0e3e3aec59608e41e329c551"
+  },
+  "datos/interior-nacionalidad.json": {
+    "bytes": 2038222,
+    "sha256": "9d564b8a8d71f74c9a504d89cf755509fb7a5316c65b9c9ccd8c1e7beda02924"
+  },
+  "datos/provincias-edad-nacionalidad-69764.json": {
+    "bytes": 493112,
+    "sha256": "04aae034e2e4c31b73d0ace6bd5fb52c9b94d1fb2c1216ed5377ae660abacaf7"
+  },
+  "datos/capitales-interior-edad.json": {
+    "bytes": 113978,
+    "sha256": "3b7182f1078e028329d5571f012876e76d152aed49b2f38fd5232850d788fa9a"
+  },
+  "datos/capitales-exterior-edad.json": {
+    "bytes": 48834,
+    "sha256": "fd89af1d8e42338d97b94c100f6ee11c5043dac47938c4e982d11c7e489725ed"
+  },
+  "datos/grupos-edad-exterior-capitales.json": {
+    "bytes": 140,
+    "sha256": "b657883da2dac2e367551febf05ccbda9c3a90f1cb43c9ff7dd7cbfbccef846d"
+  },
+  "datos/poblacion-edad-nacimiento-68536.json": {
+    "bytes": 10054820,
+    "sha256": "17113e48632a691eda6aecddeb6bdbd8ab36de92ca1ee1120863f1f6b1b7cbcd"
+  },
+  "datos/interior-nacimiento.json": {
+    "bytes": 892780,
+    "sha256": "1930744a5ce17af1c1467727e0917cf81239954a1e88a1267bf6895601206470"
+  },
+  "cartografia/metadatos.json": {
+    "bytes": 542161,
+    "sha256": "fe0c2513f1faab364206619394336ba6552d23915acc515da4ce74ab74132e59"
+  },
+  "cartografia/municipios.json": {
+    "bytes": 13113219,
+    "sha256": "dc5b446c24abe9f64167575d89a52389d4e1ede69ed1218e50731404add3779b"
+  },
+  "cartografia/provincias.json": {
+    "bytes": 1393411,
+    "sha256": "04f5fa0d6223e7432b8e36a00781159a5bbbc774584b0ae4d7b92c3b6a5ebc72"
+  },
+  "cartografia/ccaa.json": {
+    "bytes": 1020489,
+    "sha256": "06f3b3ebc462390f6ad2f137ea6d6e25185f137acd6fdf27031397fe2d4813af"
+  },
+  "cartografia/comarcas.json": {
+    "bytes": 3094246,
+    "sha256": "d0d55492518c55da531dca8953000389d06f9ddeaf67a2a2f3811fe994952ccc"
+  },
+  "cartografia/comarcas-por-provincia.json": {
+    "bytes": 2,
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  }
+}
