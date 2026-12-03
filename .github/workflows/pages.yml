@@ -17,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
+        env:
+          ATLAS_DEPLOY_TARGET: github-pages
   deploy:
     needs: build
     runs-on: ubuntu-latest

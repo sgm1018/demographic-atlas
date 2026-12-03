@@ -3,6 +3,10 @@ import sitemap from '@astrojs/sitemap';
 import { execFileSync } from 'node:child_process';
 
 function githubRepository() {
+  const { VERCEL_GIT_PROVIDER, VERCEL_GIT_REPO_OWNER, VERCEL_GIT_REPO_SLUG } = process.env;
+  if ((!VERCEL_GIT_PROVIDER || VERCEL_GIT_PROVIDER === 'github') && VERCEL_GIT_REPO_OWNER && VERCEL_GIT_REPO_SLUG) {
+    return `${VERCEL_GIT_REPO_OWNER}/${VERCEL_GIT_REPO_SLUG}`;
+  }
   if (process.env.GITHUB_REPOSITORY) return process.env.GITHUB_REPOSITORY;
   try {
     const origin = execFileSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
@@ -16,11 +20,13 @@ function githubRepository() {
 
 const repository = githubRepository();
 const [owner, name] = repository.toLowerCase().split('/');
-const projectBase = name === owner + '.github.io' ? '/' : '/' + repository.split('/')[1] + '/';
+const githubPages = process.env.ATLAS_DEPLOY_TARGET === 'github-pages';
+const projectBase = githubPages && name !== owner + '.github.io' ? '/' + repository.split('/')[1] + '/' : '/';
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || owner + '.github.io';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://' + owner + '.github.io',
-  base: process.env.BASE_PATH ?? (process.env.NODE_ENV === 'development' ? '/' : projectBase),
+  site: process.env.SITE_URL || 'https://' + host,
+  base: process.env.BASE_PATH ?? projectBase,
   trailingSlash: 'always',
   output: 'static',
   integrations: [sitemap()],
