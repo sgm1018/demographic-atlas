@@ -47,6 +47,10 @@ import { href } from "../lib/urls";
             <button type="button" id="zout" aria-label="Zoom out">−</button>
           </div>
         </div>
+        <div id="mapSelection" class="map-selection" hidden>
+          <div><strong id="selectionName"></strong><span id="selectionFigure"></span></div>
+          <a href="#territory-details">View details</a>
+        </div>
         <p id="mapFeedback" role="status" hidden></p>
         <p id="globeHelp" class="map-help"><span class="map-help-pointer">Drag to rotate. Scroll to zoom. Use the arrow keys to rotate the focused globe, or select a territory in the rankings.</span><span class="map-help-touch">Swipe sideways to rotate. Pinch to zoom. Tap a territory for its figures, or swipe up to scroll the page.</span></p>
         <p class="map-attribution"><span id="imageryCredit">Imagery from <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Blue Marble</a> · World outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · </span>Spanish boundaries from <a href={href("/methodology/#boundaries")}>IGN/CNIG</a></p>

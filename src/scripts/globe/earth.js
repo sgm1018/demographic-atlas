@@ -91,6 +91,7 @@ export async function createGlobe(canvas, {
   const countryLabels = new Map(world.features.map(f => [f.properties.isoCode, f.properties.label]));
   const pointers = new Map();
   let gestureDistance = 0, gestureMoved = false, pressStart = null;
+  let verticalPagePan = false, canScrollPage = false;
 
   function invalidate(surfaceChanged = false) {
     if (surfaceChanged) baseDirty = true;
@@ -351,18 +352,28 @@ export async function createGlobe(canvas, {
   canvas.addEventListener('pointerdown', event => {
     if (event.button !== 0) return;
     animation = null;
-    if (!pointers.size) { gestureMoved = false; pressStart = [event.clientX, event.clientY]; }
+    if (!pointers.size) {
+      gestureMoved = false;
+      verticalPagePan = false;
+      canScrollPage = event.pointerType === 'touch' && getComputedStyle(canvas).touchAction.includes('pan-y');
+      pressStart = [event.clientX, event.clientY];
+    }
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     gestureDistance = pinchDistance();
-    if (pointers.size > 1) gestureMoved = true;
+    if (pointers.size > 1) { gestureMoved = true; verticalPagePan = false; }
     canvas.setPointerCapture(event.pointerId); hover(null, event);
   }, events);
   canvas.addEventListener('pointermove', event => {
     const old = pointers.get(event.pointerId);
     if (!old) { if (event.pointerType !== 'touch') hover(pick(event), event); return; }
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (!gestureMoved && Math.hypot(event.clientX - pressStart[0], event.clientY - pressStart[1]) <= 4) return;
-    gestureMoved = true;
+    if (!gestureMoved) {
+      const dx = event.clientX - pressStart[0], dy = event.clientY - pressStart[1];
+      if (Math.hypot(dx, dy) <= (canScrollPage ? 8 : 4)) return;
+      gestureMoved = true;
+      verticalPagePan = canScrollPage && Math.abs(dy) > Math.abs(dx);
+    }
+    if (verticalPagePan) return;
     if (pointers.size === 1) rotate(event.clientX - old.x, event.clientY - old.y);
     else {
       const distance = pinchDistance();

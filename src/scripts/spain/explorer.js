@@ -355,6 +355,7 @@ export function initializeExplorer(data, withData) {
     let p = mouse(e),
       dx = p[0] - drag.p[0],
       dy = p[1] - drag.p[1];
+    if (e.pointerType === "touch" && !moved && Math.abs(dy) > Math.abs(dx)) return;
     if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
     if (moved) {
       zoomState.x = drag.x + dx;
@@ -1012,6 +1013,7 @@ export function initializeExplorer(data, withData) {
       : "Absolute number of people. Colours adapt to the selected area.";
   }
   function showDetail(d) {
+    $("mapSelection").hidden = !d;
     if (!d) {
       $("detailTitle").textContent = "Territory details";
       $("detail").textContent =
@@ -1019,6 +1021,12 @@ export function initializeExplorer(data, withData) {
       return;
     }
     $("detailTitle").textContent = d.n;
+    $("selectionName").textContent = d.n;
+    const value = cell(d, kind());
+    const unit = pctMode()
+      ? ($("metric").value === "pctgroup" ? "of the selected population group" : "of the total population")
+      : "people";
+    $("selectionFigure").textContent = metricName() + " · " + (value === "—" ? "No data" : value + " " + unit);
     let series = (
       mode() === "population" ? [2021, 2022, 2023, 2024, 2025, 2026] : YEARS
     ).map((y) => [

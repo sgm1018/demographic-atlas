@@ -11,7 +11,7 @@
 .spain-explorer [hidden] {
   display: none !important;
 }
-.spain-explorer .explorer-jumps, .spain-explorer .map-help-touch { display: none; }
+.spain-explorer .explorer-jumps, .spain-explorer .map-help-touch, .spain-explorer .map-selection { display: none; }
 .spain-explorer .explorer-heading {
   display: flex;
   align-items: baseline;
@@ -460,6 +460,27 @@
   }
 }
 @media (pointer: coarse) {
+  .spain-explorer .map-selection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .45rem .85rem;
+    border-bottom: 1px solid var(--map-line);
+    background: #eaf3ed;
+  }
+  .spain-explorer .map-selection strong, .spain-explorer .map-selection span { display: block; }
+  .spain-explorer .map-selection > div { min-width: 0; overflow-wrap: anywhere; }
+  .spain-explorer .map-selection span { font-size: .85rem; }
+  .spain-explorer .map-selection a {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--map-accent);
+    font-weight: 600;
+    font-size: .9rem;
+  }
   .spain-explorer #globeCanvas, .spain-explorer #map { touch-action: pan-y; }
   .spain-explorer .map-help-pointer { display: none; }
   .spain-explorer .map-help-touch { display: inline; }
@@ -470,4 +491,7 @@
   .spain-explorer #zin, .spain-explorer #zout { min-width: 44px; }
   .spain-explorer :is(select, input) { font-size: 1rem; }
   .spain-explorer summary { align-content: center; }
+}
+@media (max-width: 28rem) {
+  .spain-explorer #mapCoordinates { top: auto; right: .5rem; bottom: 3.65rem; }
 }
