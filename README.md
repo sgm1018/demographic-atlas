@@ -35,3 +35,6 @@ documentacion/
 README.md
 CHANGELOG.md
 ```
+
+
+Publicación inicial del atlas demográfico.
