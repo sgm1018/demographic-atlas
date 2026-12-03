@@ -1,0 +1,72 @@
+---
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { countries } from '../data/countries';
+import { href } from '../lib/urls';
+
+const sourceFile = join(process.cwd(), 'public', 'datos', 'saldos-69767.json');
+const balances = JSON.parse(await readFile(sourceFile, 'utf8'));
+const nationalRecord: number[] = balances.records['00'][1];
+const years = [2021, 2022, 2023, 2024, 2025];
+// Each sex has three consecutive five-year series: total, internal and international.
+const rows = years.map((year, index) => {
+  const balance = nationalRecord[2 * years.length + index];
+  if (!Number.isInteger(balance)) throw new Error(`Missing national migration balance for ${year}`);
+  return { year, balance };
+});
+const signedCount = new Intl.NumberFormat('en', { signDisplay: 'exceptZero' });
+const downloads = countries.find(country => country.slug === 'spain')!.downloads;
+---
+<section class="section spain-notes" aria-labelledby="spain-notes-title">
+  <div class="container">
+    <h2 id="spain-notes-title">Reading Spain’s figures</h2>
+    <div class="answers">
+      <article>
+        <h3>How many more people arrived in Spain than left in 2025?</h3>
+        <p>Spain recorded 612,770 more arrivals from abroad than departures abroad in 2025. The net gain was 13,498 smaller than in 2024. Moves between Spanish municipalities cancel out at the national level.</p>
+        <a href="https://ine.es/dyngs/Prensa/en/EMCR2025.pdf">INE’s 2025 migration release (PDF)</a>
+      </article>
+      <article>
+        <h3>Which places can I compare?</h3>
+        <p>The map covers 8,132 municipalities and 340 <i lang="es">comarcas</i>, or groups of municipalities. The province view includes 50 provinces and two autonomous cities. The regional view includes 17 autonomous communities and those same two cities.</p>
+        <a href={href('/countries/spain/municipality-assignments.csv')} download>Download the municipality groupings (CSV)</a>
+      </article>
+      <article>
+        <h3>Why do the migration and population years differ?</h3>
+        <p>Migration counts moves during each calendar year from 2021 through 2025. The population layer counts residents on 1 January of each year from 2021 through 2026. A place can gain residents through births as well as migration.</p>
+        <a href={href('/methodology/#measures')}>Read the measure definitions</a>
+      </article>
+    </div>
+    <div class="national-series">
+      <div>
+        <h3 id="national-series-title">International net migration in Spain</h3>
+        <p>Annual arrivals from abroad minus departures abroad, for all sexes combined. The figures come from the national record in the edition’s INE balance table. <a href="https://www.ine.es/jaxiT3/Tabla.htm?L=1&amp;t=69767">INE table 69767</a></p>
+        <ul class="data-downloads">
+          {downloads.map(file => <li><a href={href(file.path)} download>{file.name} (JSON)</a></li>)}
+        </ul>
+      </div>
+      <table aria-labelledby="national-series-title">
+        <thead><tr><th scope="col">Calendar year</th><th scope="col">Net migration (people)</th></tr></thead>
+        <tbody>
+          {rows.map(({ year, balance }) => <tr><th scope="row">{year}</th><td>{signedCount.format(balance)}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<style>
+  .spain-notes { padding-block: clamp(3rem, 7vw, 6rem); }
+  h2 { margin: 0 0 1.8rem; font: 400 clamp(2.4rem, 5vw, 4.1rem)/1.04 'Instrument Serif', Georgia, serif; }
+  .answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 4vw, 3.8rem); }
+  article { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+  p { color: var(--muted); line-height: 1.55; margin: .85rem 0; }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  .national-series { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 5vw, 5rem); margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .national-series table { width: 100%; text-align: left; border-collapse: collapse; font-variant-numeric: tabular-nums; align-self: start; }
+  .national-series th, .national-series td { padding: .5rem .3rem; border-bottom: 1px solid var(--line); }
+  .national-series tbody th { font-weight: 400; }
+  .national-series td, .national-series th:last-child { text-align: right; }
+  .data-downloads { padding-left: 1.15rem; }
+  @media (max-width: 760px) { .answers, .national-series { grid-template-columns: 1fr; } }
+</style>

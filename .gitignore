@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.env.local
+graphify-out/cache/
+graphify-out/.graphify*
+graphify-out/manifest.json

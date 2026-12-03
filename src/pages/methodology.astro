@@ -1,0 +1,115 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { href } from '../lib/urls';
+
+const tableGroups = [
+  { title: 'Migration balances by municipality', ids: [69767] },
+  { title: 'Annual reference population', ids: [68065] },
+  { title: 'Population by sex, age and country of birth', ids: [68536] },
+  { title: 'Internal arrivals and departures by birthplace', ids: [69744, 69746] },
+  { title: 'Internal arrivals and departures by nationality', ids: [69743, 69745] },
+  { title: 'Provincial balances by age and birthplace', ids: [69765] },
+  { title: 'Provincial balances by age and nationality', ids: [69764] },
+  { title: 'International moves in capitals by birthplace and nationality', ids: [69698, 69713] },
+  { title: 'Internal moves in capitals by age', ids: [69747, 69750] },
+  { title: 'International moves in capitals by age', ids: [69697, 69712] }
+];
+---
+<SiteLayout title="Methodology and data sources" description="How the Demographic Atlas measures migration and population in Spain, calculates rates, groups municipalities and handles missing records. Includes the original INE tables.">
+  <div class="container method-page">
+    <header class="method-intro">
+      <h1>Methodology</h1>
+      <p>How to read Spain’s migration balances, population counts and territorial boundaries. This edition uses data from Spain’s National Statistics Institute (INE) and maps from IGN/CNIG and the Ministry of Agriculture, Fisheries and Food (MAPA).</p>
+      <a href={href('/countries/spain/#explorer')}>Explore the Spain data <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="method-grid">
+      <nav aria-label="On this page" class="contents">
+        <p>On this page</p>
+        <a href="#measures">Measures and rates</a>
+        <a href="#coverage">Coverage and missing data</a>
+        <a href="#boundaries">Maps and groupings</a>
+        <a href="#sources">Source tables</a>
+        <a href="#reuse">Reuse and verification</a>
+      </nav>
+      <div class="method-text">
+        <section id="measures">
+          <h2>Measures and rates</h2>
+          <dl>
+            <dt>Net migration</dt>
+            <dd>Arrivals minus departures during a period. A positive balance means more people arrived than left. A balance of zero can include many moves in both directions. Births and deaths are counted separately from migration.</dd>
+            <dt>Internal and international migration</dt>
+            <dd>Internal moves take place within Spain. International moves cross Spain’s national border. A move between two municipalities in the same province contributes to both towns’ flows and cancels out in the provincial balance.</dd>
+            <dt>Resident population</dt>
+            <dd>The number of people living in a place on 1 January. The population layer can be broken down by sex, five-year age group and birthplace.</dd>
+            <dt>Annual percentage</dt>
+            <dd>Divide the selected migration measure by the territory’s resident population on 1 January, then multiply by 100. The default denominator includes both sexes. In the internal migration by birthplace layer, the group percentage uses residents of the selected sex and birthplace.</dd>
+            <dt>Five-year cumulative percentage</dt>
+            <dd>Divide the sum of the 2021–2025 movements or balances by the mean reference population for the available period, then multiply by 100. This expresses the change over the whole period. When combining territories, the atlas sums the underlying counts before calculating rates.</dd>
+          </dl>
+        </section>
+        <section id="coverage">
+          <h2>Coverage and missing data</h2>
+          <p>Migration covers calendar years 2021–2025. Population covers 1 January 2021 through 1 January 2026. Each filter follows the breakdowns in its source table. Birthplace and nationality can be combined only in the capital-city table that publishes them together.</p>
+          <p>The capital-city series cover Spain’s 50 provincial capitals. Ceuta and Melilla appear in the broader territorial views. Internal and international capital-city series use different age groups, so the atlas keeps those groups separate.</p>
+          <p>A missing observation stays missing. For example, Usansolo has records from 2024 onwards. Read the coverage note when comparing a partially observed period with a full five-year series.</p>
+        </section>
+        <section id="boundaries">
+          <h2>Maps and groupings</h2>
+          <p>The globe places each Spanish boundary at its geographic coordinates, including the Canary Islands, Ceuta and Melilla. The flat map uses an inset for the Canaries. Both views use the same statistical records, territorial identifiers and colour scale.</p>
+          <p>Surface imagery comes from the July 2004 Blue Marble composite by Reto Stöckli, NASA Earth Observatory. It provides geographic context for every statistical year. Country outlines on the world view come from Natural Earth. <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">NASA imagery source</a> · <a href="https://www.naturalearthdata.com/">Natural Earth cartography</a></p>
+          <p>The same boundaries apply across all years. The atlas simplifies the administrative polygons to a tolerance of 35–75 metres for display. It shows 81 jointly administered areas without statistical codes in grey. Seven additional areas lack a provincial assignment and are omitted from the map. <a href="https://centrodedescargas.cnig.es/CentroDescargas/limites-municipales-provinciales-autonomicos">IGN/CNIG administrative boundaries</a></p>
+          <p>The 340 <i lang="es">comarcas</i> are working groups of municipalities based on MAPA’s agricultural districts. The atlas uses its own ten groups for Burgos and a separate treatment for the two autonomous cities. Each comarca total is a sum of its municipalities. <a href="https://www.mapa.gob.es/en/cartografia-y-sig/ide/descargas/agricultura/comarcas_agrarias">MAPA agricultural districts</a></p>
+          <a href={href('/countries/spain/municipality-assignments.csv')} download>Download the complete municipality assignments (CSV)</a>
+        </section>
+        <section id="sources">
+          <h2>Source tables</h2>
+          <p>INE’s migration statistics and annual population census supply the December 2026 edition. Each table number opens its record on INE’s website.</p>
+          <table>
+            <caption>INE sources for Spain’s atlas layers</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">INE table</th></tr></thead>
+            <tbody>{tableGroups.map(({ title, ids }) => (
+              <tr><th scope="row">{title}</th><td>{ids.map((id, i) => <>{i > 0 && ', '}<a href={`https://www.ine.es/jaxiT3/Tabla.htm?L=1&t=${id}`}>{id}</a></>)}</td></tr>
+            ))}</tbody>
+          </table>
+        </section>
+        <section id="reuse">
+          <h2>Reuse and verification</h2>
+          <p>This atlas is an independent publication. Credit INE for the statistics, IGN/CNIG for the administrative boundaries and MAPA for the agricultural districts. Identify the edition, your access date and any changes you make. The atlas’s cartographic modifications include simplification, aggregation and the local adjustments described above. <a href="https://www.ine.es/aviso_legal/">INE reuse terms</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+          <p>The original web edition was checked against its standalone predecessor. The verification record describes the layers, map counts and values compared. The file manifest lists the size and SHA-256 checksum of each of the 18 JSON files.</p>
+          <ul class="downloads">
+            <li><a href={href('/documentacion/metodologia.md')} download>Detailed methodology (Markdown)</a></li>
+            <li><a href={href('/documentacion/verificacion.md')} download>Verification record (Markdown)</a></li>
+            <li><a href={href('/documentacion/integridad.json')} download>Data integrity manifest (JSON)</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</SiteLayout>
+<style>
+  .method-page { padding-block: clamp(2.6rem, 7vw, 6.5rem); }
+  .method-intro { max-width: 52rem; margin-bottom: clamp(2.5rem, 5vw, 5rem); }
+  h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; line-height: 1.04; }
+  h1 { font-size: clamp(3.6rem, 8vw, 7.5rem); letter-spacing: -.035em; margin: 0; }
+  .method-intro p { font-size: clamp(1.14rem, 2vw, 1.5rem); line-height: 1.45; color: var(--muted); }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  .method-grid { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; border-top: 1px solid var(--line); padding-top: 2rem; }
+  .contents { display: grid; gap: .55rem; }
+  .contents p { margin: .33rem 0; font-weight: 650; color: var(--ink); }
+  .contents a { color: var(--muted); width: fit-content; }
+  .method-text { max-width: 48rem; line-height: 1.6; min-width: 0; }
+  section { padding-bottom: 2.3rem; scroll-margin-top: 6rem; }
+  section + section { border-top: 1px solid var(--line); padding-top: 2rem; }
+  h2 { font-size: clamp(2.1rem, 4vw, 3.25rem); margin: 0 0 1rem; }
+  p { margin: .6rem 0 1rem; }
+  dl { margin: 0; }
+  dt { font-weight: 650; }
+  dd { margin: .15rem 0 1rem; }
+  table { width: 100%; text-align: left; border-collapse: collapse; }
+  caption { text-align: left; margin-bottom: .6rem; font-weight: 650; }
+  td, th { padding: .55rem .35rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td { min-width: 6rem; }
+  tbody th { font-weight: 400; }
+  .downloads { padding-left: 1.15rem; }
+  @media (max-width: 680px) { .method-grid { grid-template-columns: 1fr; } .contents { gap: .75rem; } }
+</style>

@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { href } from '../lib/urls';
+---
+<SiteLayout title="Page not found" description="Return to the atlas or open the published country edition." noindex>
+  <section class="container section prose">
+    <h1>Page not found</h1>
+    <p><a href={href('/')}>Return to the atlas</a> or <a href={href('/countries/spain/')}>explore Spain</a>.</p>
+  </section>
+</SiteLayout>

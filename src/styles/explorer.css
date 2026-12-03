@@ -1,0 +1,473 @@
+.spain-explorer {
+  --map-ink: #172f25;
+  --map-muted: #52635a;
+  --map-paper: #fffef9;
+  --map-line: #d7ddce;
+  --map-accent: #1b5944;
+  color: var(--map-ink);
+  scroll-margin-top: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.spain-explorer [hidden] {
+  display: none !important;
+}
+.spain-explorer .explorer-jumps, .spain-explorer .map-help-touch { display: none; }
+.spain-explorer .explorer-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1.6rem;
+  margin-bottom: 1rem;
+}
+.spain-explorer .explorer-heading h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.spain-explorer .explorer-heading p {
+  max-width: 62ch;
+  color: var(--map-muted);
+  margin: 0;
+}
+.spain-explorer .filter-panel,
+.spain-explorer .map-panel,
+.spain-explorer .detail,
+.spain-explorer .ranking-panel,
+.spain-explorer #loading {
+  min-width: 0;
+  background: var(--map-paper);
+  border: 1px solid var(--map-line);
+  border-radius: 0.6rem;
+  padding: clamp(1rem, 2vw, 1.55rem);
+}
+.spain-explorer #loading {
+  margin-bottom: 1rem;
+}
+.spain-explorer #loadMessage {
+  margin: 0 0 0.7rem;
+}
+.spain-explorer progress {
+  width: min(100%, 22rem);
+  accent-color: var(--map-accent);
+}
+.spain-explorer .error {
+  color: #983b2d;
+}
+.spain-explorer .indicator-controls,
+.spain-explorer .filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+.spain-explorer .indicator-controls {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  margin-bottom: 1rem;
+}
+.spain-explorer label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--map-muted);
+  line-height: 1.3;
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+.spain-explorer select,
+.spain-explorer input,
+.spain-explorer button {
+  font: inherit;
+  font-size: 0.84rem;
+  line-height: 1.3;
+  min-height: 2.45rem;
+  color: var(--map-ink);
+  background: #fff;
+  border: 1px solid #aebdaf;
+  border-radius: 0.3rem;
+  padding: 0.5rem 0.65rem;
+  max-width: 100%;
+}
+.spain-explorer select {
+  min-width: 0;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.spain-explorer select:disabled {
+  background: #f0f2ec;
+  color: #58675d;
+  cursor: default;
+}
+.spain-explorer button {
+  cursor: pointer;
+  font-weight: 600;
+}
+.spain-explorer button:hover {
+  background: #eef4ed;
+}
+.spain-explorer button.primary {
+  color: white;
+  background: var(--map-accent);
+  border-color: var(--map-accent);
+}
+.spain-explorer button.primary:hover {
+  background: #184834;
+}
+.spain-explorer :is(button, input, select, summary):focus-visible {
+  outline: 2px solid #2c735b;
+  outline-offset: 3px;
+}
+.spain-explorer .provenance {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  border-left: 3px solid #438567;
+  background: #eff5ed;
+  padding: 0.7rem 0.8rem;
+  margin: 1rem 0 0.45rem;
+  font-size: 0.85rem;
+}
+.spain-explorer small,
+.spain-explorer .muted,
+.spain-explorer #detail {
+  color: var(--map-muted);
+}
+.spain-explorer details {
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+}
+.spain-explorer summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.spain-explorer details p {
+  margin: 0.5rem 0;
+}
+.spain-explorer .explorer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(17.25rem, 24vw, 21.5rem);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+.spain-explorer .result-panels {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 1rem;
+  min-width: 0;
+}
+.spain-explorer .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+}
+.spain-explorer h3 {
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  line-height: 1.2;
+  margin: 0 0 0.65rem;
+  letter-spacing: -0.02em;
+}
+.spain-explorer .toolbar h3 {
+  flex: 1 1 9rem;
+  margin: 0;
+}
+.spain-explorer .inline-label {
+  flex-direction: row;
+  align-items: center;
+}
+.spain-explorer .toolbar input {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+.spain-explorer #zin,
+.spain-explorer #zout {
+  min-width: 2.45rem;
+  font-size: 1rem;
+}
+.spain-explorer .mapbox {
+  border: 1px solid var(--map-line);
+  background: #eef2ea;
+  background-image: radial-gradient(#8fa49155 0.7px, transparent 0.7px);
+  background-size: 8px 8px;
+  overflow: hidden;
+  border-radius: 0.3rem;
+}
+.spain-explorer .map-panel {
+  --space: #07121d;
+  --console: #13252e;
+  --console-rule: #3a515c;
+  --console-text: #e6f4f3;
+  --ice: #a4d5d9;
+  padding: 0 0 1rem;
+  overflow: hidden;
+}
+.spain-explorer .map-toolbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: .5rem .85rem; padding: .8rem 1rem;
+  color: var(--console-text); background: var(--console);
+  border-bottom: 1px solid var(--console-rule);
+}
+.spain-explorer .map-toolbar h3 { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
+.spain-explorer .map-switch { display: inline-flex; gap: .12rem; border: 1px solid #536a73; border-radius: .28rem; padding: .14rem; }
+.spain-explorer .map-switch button {
+  min-height: 2rem; border: 0; border-radius: .16rem; padding: .23rem .68rem;
+  color: #c3d5d9; background: transparent;
+}
+.spain-explorer .map-switch button:hover { background: #25414c; color: white; }
+.spain-explorer .map-switch button[aria-pressed="true"] { color: #10232c; background: #d3ebe8; }
+.spain-explorer #mapStage { position: relative; border: 0; border-radius: 0; isolation: isolate; }
+.spain-explorer #mapStage[data-view="globe"] {
+  height: clamp(26rem, 39vw, 39rem);
+  background: radial-gradient(ellipse at 42% 38%, #172c3c, var(--space) 68%, #050c13);
+}
+.spain-explorer #globeCanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.spain-explorer #globeCanvas:active { cursor: grabbing; }
+.spain-explorer #globeCanvas:focus-visible { outline: 2px solid #98d7e4; outline-offset: -3px; }
+.spain-explorer .map-hud, .spain-explorer #mapCoordinates {
+  position: absolute; z-index: 1; pointer-events: none; color: #e4f2f3;
+  background: #091a26e8; border: 1px solid #526b76; border-radius: .22rem;
+  font: .74rem/1.35 var(--font-mono); letter-spacing: .025em;
+}
+.spain-explorer .map-hud { top: .8rem; left: .8rem; display: flex; gap: .55rem; padding: .32rem .55rem; }
+.spain-explorer .map-hud span + span { border-inline-start: 1px solid #65808b; padding-inline-start: .55rem; color: #a9d8da; }
+.spain-explorer #mapCoordinates { left: .8rem; bottom: .8rem; padding: .32rem .55rem; }
+.spain-explorer #mapCoordinates:empty { display: none; }
+.spain-explorer .map-navigation { position: absolute; z-index: 2; right: .8rem; bottom: .8rem; display: flex; gap: .18rem; }
+.spain-explorer .map-navigation button {
+  color: var(--console-text); border: 1px solid #58717b; border-radius: .21rem;
+  background: #0c202de8; min-height: 2.35rem; padding: .32rem .58rem;
+}
+.spain-explorer .map-navigation button:hover { color: #fff; background: #294652; }
+.spain-explorer .map-help, .spain-explorer .map-attribution {
+  color: var(--map-muted); font: .84rem/1.4 var(--font-body);
+}
+.spain-explorer .map-panel > :is(.map-help,.map-attribution,.map-key,.kpis,details,#mapFeedback) { margin-inline: clamp(.85rem, 2vw, 1.45rem); }
+.spain-explorer .map-help { margin-block: .7rem .25rem; }
+.spain-explorer .map-attribution { margin-block: .25rem .7rem; }
+.spain-explorer .map-key { padding-block: .6rem; }
+.spain-explorer .map-key .inline-label { gap: .5rem; }
+.spain-explorer .map-key select { min-height: 1.95rem; padding-block: .25rem; }
+.spain-explorer .map-key #legend { margin-top: .55rem; }
+.spain-explorer .filter-panel .indicator-controls,
+.spain-explorer .filter-panel .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.spain-explorer .filter-panel .indicator-controls label:first-child { grid-column: 1 / -1; }
+.spain-explorer .filter-panel { border-top: 3px solid #2e534a; }
+.spain-explorer #map {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+.spain-explorer .area {
+  cursor: pointer;
+  stroke: #728579;
+  stroke-width: 0.4;
+  vector-effect: non-scaling-stroke;
+}
+.spain-explorer .area:hover,
+.spain-explorer .area.active {
+  stroke: #132c21;
+  stroke-width: 1.8;
+}
+.spain-explorer #tip {
+  position: fixed;
+  pointer-events: none;
+  display: none;
+  color: white;
+  background: #183527;
+  z-index: 20;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.35rem;
+  font-size: 0.82rem;
+  max-width: 16rem;
+  box-shadow: 0 3px 14px #192d2429;
+}
+.spain-explorer #legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  margin: 0.85rem 0 0.45rem;
+}
+.spain-explorer .legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+}
+.spain-explorer .swatch {
+  width: 0.9rem;
+  height: 0.7rem;
+  border: 1px solid #87978b;
+  border-radius: 0.08rem;
+}
+.spain-explorer .kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+.spain-explorer .kpis > div {
+  padding-top: 0.5rem;
+  border-top: 2px solid #93ab96;
+  min-width: 0;
+}
+.spain-explorer .kpis strong {
+  display: block;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  overflow-wrap: anywhere;
+}
+.spain-explorer .positive {
+  color: #146448;
+}
+.spain-explorer .negative {
+  color: #9a3e34;
+}
+.spain-explorer .timeline {
+  display: grid;
+  gap: 0.22rem;
+  align-items: end;
+  margin: 0.6rem 0 0;
+}
+.spain-explorer .yearcol {
+  min-width: 0;
+  font-size: 0.7rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.spain-explorer .yearbar {
+  position: relative;
+  height: 3.5rem;
+  background: #edf2eb;
+  border-radius: 0.2rem;
+}
+.spain-explorer .yearbar .axis {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid #a1b2a3;
+}
+.spain-explorer .yearbar i {
+  position: absolute;
+  width: 58%;
+  left: 21%;
+  border-radius: 0.14rem;
+}
+.spain-explorer .detail {
+  font-size: 0.86rem;
+}
+.spain-explorer #detail h3 {
+  font-size: 1rem;
+}
+.spain-explorer .tableWrap {
+  max-height: 27rem;
+  overflow: auto;
+  margin: 0.5rem 0;
+}
+.spain-explorer table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+.spain-explorer th,
+.spain-explorer td {
+  text-align: right;
+  padding: 0.55rem 0.35rem;
+  border-bottom: 1px solid var(--map-line);
+}
+.spain-explorer th:first-child,
+.spain-explorer td:first-child {
+  text-align: left;
+}
+.spain-explorer th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--map-paper);
+}
+.spain-explorer tbody tr:hover,
+.spain-explorer tr.sel {
+  background: #edf4eb;
+}
+.spain-explorer .territory-link {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  min-height: 0;
+  text-align: left;
+  font-size: inherit;
+  font-weight: 600;
+  background: transparent;
+}
+.spain-explorer .territory-link:hover {
+  text-decoration: underline;
+  background: transparent;
+}
+.spain-explorer .table-actions {
+  margin: 0.75rem 0 0;
+}
+@media (max-width: 58rem) {
+  .spain-explorer .explorer-jumps {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-block: .2rem;
+    background: var(--paper);
+    border-block: 1px solid var(--map-line);
+  }
+  .spain-explorer .explorer-jumps a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    color: var(--map-accent);
+    font-weight: 600;
+    font-size: .9rem;
+    text-decoration: none;
+  }
+  .spain-explorer .explorer-jumps a:focus-visible { outline-offset: -3px; }
+  .spain-explorer .explorer-layout section[id] { scroll-margin-block-start: 3.2rem; }
+  .spain-explorer .explorer-layout {
+    grid-template-columns: 1fr;
+  }
+  .spain-explorer .result-panels { grid-template-columns: 1fr 1.2fr; }
+  .spain-explorer #mapStage[data-view="globe"] { height: clamp(24rem, 62vw, 34rem); }
+  .spain-explorer .filter-panel .filters {grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));}
+}
+@media (max-width: 36rem) {
+  .spain-explorer .result-panels { grid-template-columns: 1fr; }
+  .spain-explorer #mapStage[data-view="globe"] { height: clamp(22rem, 103vw, 29rem); }
+  .spain-explorer #mapCoordinates { top: .7rem; bottom: auto; right: .5rem; left: auto; font-size: .64rem; }
+  .spain-explorer .map-hud { left: .5rem; top: .7rem; font-size: .64rem; }
+  .spain-explorer .map-navigation { bottom: .55rem; right: .5rem; }
+  .spain-explorer .filters,
+  .spain-explorer .indicator-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .spain-explorer .indicator-controls label:first-child {
+    grid-column: 1/-1;
+  }
+  .spain-explorer .toolbar h3 {
+    flex-basis: 100%;
+  }
+}
+@media (pointer: coarse) {
+  .spain-explorer #globeCanvas, .spain-explorer #map { touch-action: pan-y; }
+  .spain-explorer .map-help-pointer { display: none; }
+  .spain-explorer .map-help-touch { display: inline; }
+  .spain-explorer :is(.map-switch, .map-navigation) button,
+  .spain-explorer :is(.map-key, .filter-panel, .toolbar) select,
+  .spain-explorer :is(button, input, summary),
+  .spain-explorer .territory-link { min-height: 44px; }
+  .spain-explorer #zin, .spain-explorer #zout { min-width: 44px; }
+  .spain-explorer :is(select, input) { font-size: 1rem; }
+  .spain-explorer summary { align-content: center; }
+}

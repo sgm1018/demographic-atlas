@@ -1,0 +1,140 @@
+---
+import "../styles/explorer.css";
+import { href } from "../lib/urls";
+---
+
+<section id="explorer" class="container spain-explorer" aria-labelledby="explorer-title">
+  <header class="explorer-heading">
+    <h2 id="explorer-title">Explore the data</h2>
+    <p>Choose an indicator, compare places on the map, or select a table entry to trace its change over time.</p>
+  </header>
+
+  <noscript><p>The interactive map requires JavaScript. <a href="#national-series-title">Read the national figures</a> or download the source data below.</p></noscript>
+  <div id="loading" role="status" aria-live="polite" hidden>
+    <p id="loadMessage">Loading the map and its source data…</p>
+    <progress id="loadProgress" aria-label="Files loaded"></progress>
+    <p id="loadError" class="error" hidden></p>
+    <button id="retry" type="button" hidden>Try again</button>
+  </div>
+
+  <div id="atlas" hidden>
+    <nav class="explorer-jumps" aria-label="Explorer sections">
+      <a href="#territory-map">Map</a>
+      <a href="#map-settings">Filters</a>
+      <a href="#territory-details">Details</a>
+      <a href="#territory-rankings">Rankings</a>
+    </nav>
+    <div class="explorer-layout">
+      <section id="territory-map" class="map-panel" aria-labelledby="map-title">
+        <div class="map-toolbar">
+          <h3 id="map-title">Territorial map</h3>
+          <div class="map-switch" role="group" aria-label="Map projection">
+            <button type="button" id="viewGlobe" aria-pressed="true" aria-controls="globeCanvas">Globe</button>
+            <button type="button" id="viewFlat" aria-pressed="false" aria-controls="map">Flat map</button>
+          </div>
+        </div>
+        <div id="mapStage" class="mapbox" data-view="globe">
+          <canvas id="globeCanvas" tabindex="0" role="img" aria-label="Interactive globe of Spain’s territories" aria-describedby="globeHelp"></canvas>
+          <svg id="map" viewBox="0 0 950 650" role="img" aria-label="Flat map of Spain for the selected indicator" hidden></svg>
+          <div class="map-hud" aria-hidden="true">
+            <span id="mapLayer"></span><span id="mapPeriod"></span>
+          </div>
+          <output id="mapCoordinates" aria-live="off" aria-label="Globe centre"></output>
+          <div class="map-navigation" role="group" aria-label="Map navigation">
+            <button type="button" id="worldView" title="Show the whole Earth">World</button>
+            <button type="button" id="reset" title="Frame the selected geographic area">Fit area</button>
+            <button type="button" id="zin" aria-label="Zoom in">+</button>
+            <button type="button" id="zout" aria-label="Zoom out">−</button>
+          </div>
+        </div>
+        <p id="mapFeedback" role="status" hidden></p>
+        <p id="globeHelp" class="map-help"><span class="map-help-pointer">Drag to rotate. Scroll to zoom. Use the arrow keys to rotate the focused globe, or select a territory in the rankings.</span><span class="map-help-touch">Swipe sideways to rotate. Pinch to zoom. Tap a territory for its figures, or swipe up to scroll the page.</span></p>
+        <p class="map-attribution"><span id="imageryCredit">Imagery from <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Blue Marble</a> · World outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · </span>Spanish boundaries from <a href={href("/methodology/#boundaries")}>IGN/CNIG</a></p>
+        <div class="map-key">
+          <label class="inline-label">Colour scale<select id="scaleMode"><option value="fixed">Fixed</option><option value="auto">Adaptive</option></select></label>
+          <div id="legend" aria-label="Colour scale"></div>
+          <small id="legendUnit"></small>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <details>
+          <summary>Map coverage and district boundaries</summary>
+          <p id="status"></p><p id="coverage" class="muted"></p>
+          <p>Districts follow MAPA’s agricultural districts, with ten locally defined districts in Burgos and separate units for the autonomous cities. A province filter limits a cross-border district to its area within that province.</p>
+          <button type="button" id="exportMap">Download district assignments (CSV)</button>
+        </details>
+      </section>
+      <section id="map-settings" class="filter-panel" aria-labelledby="map-settings-title">
+        <h3 id="map-settings-title">Map settings</h3>
+        <div class="indicator-controls">
+          <label>Indicator
+            <select id="dataMode">
+              <option value="official">Official net migration</option>
+              <option value="flows">Internal migration by birthplace</option>
+              <option value="provinceAge">Provincial net migration by age and birthplace</option>
+              <option value="capitalExt">International migration in capitals by birthplace and nationality</option>
+              <option value="population">Resident population by age and birthplace</option>
+              <option value="nat">Internal migration by nationality</option>
+              <option value="provinceNat">Provincial net migration by age and nationality</option>
+              <option value="capitalIntAge">Internal migration in capitals by age</option>
+              <option value="capitalExtAge">International migration in capitals by age</option>
+            </select>
+          </label>
+          <label>Birthplace
+            <select id="birth"><option value="0">All birthplaces</option><option value="1">Spain</option><option value="2">Abroad</option></select>
+          </label>
+          <label>Nationality
+            <select id="nat"><option value="0">All nationalities</option><option value="1">Spanish</option><option value="2">Foreign</option></select>
+          </label>
+          <label>Age group<select id="age"><option value="all">All ages</option></select></label>
+        </div>
+        <div class="filters">
+          <label>Period<select id="year"><option>2025</option></select></label>
+          <label>Measure<select id="kind"><option value="0">Total</option></select></label>
+          <label>Geographic level
+            <select id="level"><option value="p">Province</option><option value="r">Autonomous community</option><option value="c">District (comarca)</option><option value="m">Municipality</option></select>
+          </label>
+          <label>Sex
+            <select id="sex"><option value="0">Both sexes</option><option value="1">Men</option><option value="2">Women</option></select>
+          </label>
+          <label>Unit
+            <select id="metric"><option value="abs">People</option><option value="pct" selected>% of total population</option><option value="pctgroup">% of selected population group</option></select>
+          </label>
+          <label>Autonomous community<select id="region"><option value="">All of Spain</option></select></label>
+          <label>Province<select id="province"><option value="">All provinces</option></select></label>
+        </div>
+        <p class="provenance"><strong id="provenance"></strong><span id="modeNote"></span></p>
+        <small id="popstatus"></small>
+        <details>
+          <summary>Which breakdowns are available?</summary>
+          <p>Municipal and district tables cover internal migration by nationality or birthplace. Provincial tables add age. The 50 provincial capitals have separate tables for internal migration by five-year age group, international migration by broad age group, and international migration by birthplace and nationality. Each breakdown uses the variables published together in its own source table.</p>
+        </details>
+      </section>
+      <aside class="result-panels" aria-label="Selected territory and rankings">
+        <section id="territory-details" class="detail">
+          <h3 id="detailTitle">Territory details</h3>
+          <div id="detail" aria-live="polite">Select a place on the map or in the table to see its annual figures.</div>
+        </section>
+        <section id="territory-rankings" class="ranking-panel">
+          <h3>Territory rankings</h3>
+          <div class="toolbar">
+            <input id="search" type="search" placeholder="Search by name or code" aria-label="Search territories by name or code" />
+            <select id="sort" aria-label="Sort territories"><option value="desc">Highest first</option><option value="asc">Lowest first</option><option value="name">Name A–Z</option></select>
+          </div>
+          <small id="count" aria-live="polite"></small>
+          <div class="tableWrap"><table aria-label="Territory rankings for the selected indicator">
+            <thead><tr><th scope="col">Territory</th><th scope="col" id="headInt">Internal</th><th scope="col" id="headExt">International</th><th scope="col" id="headTot">Total</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table></div>
+          <div class="toolbar table-actions">
+            <button type="button" id="more">Show more</button>
+            <button type="button" class="primary" id="download">Download data (CSV)</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <div id="tip" aria-hidden="true"></div>
+</section>
+<script>
+  import "../scripts/spain/boot.js";
+</script>

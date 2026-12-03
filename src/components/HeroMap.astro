@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import globe from '../assets/cover-globe.webp';
+import formation from '../assets/globe-formation.mp4?url';
+import { countries } from '../data/countries';
+import { href } from '../lib/urls';
+
+// Natural Earth 1:110m land and country outlines, projected at 20° W, 22° N with a −10° roll.
+// The raster and the overlay share a 606 × 507 coordinate system.
+const madrid = { x: 354.3, y: 190.7 };
+---
+<figure class="cover-globe" data-base={import.meta.env.BASE_URL} data-editions={JSON.stringify(countries.map(country => ({
+  id: country.isoCode, name: country.name, url: href(`/countries/${country.slug}/#explorer`),
+})))}>
+  <div class="cover-globe__art">
+    <Image
+      src={globe}
+      alt="An Atlantic-centred globe with Spain highlighted in red and Madrid marked."
+      widths={[400, 720, 960, 1212]}
+      sizes="(max-width: 43.5rem) min(calc(100vw - 2.5rem), 31rem), (max-width: 56rem) 46vw, (max-width: 92rem) 53vw, 47rem"
+      format="webp"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <video class="cover-globe__film" preload="none" muted playsinline aria-hidden="true" data-src={formation}></video>
+    <svg class="cover-globe__overlay" viewBox="0 0 606 507" aria-hidden="true">
+      <g transform="rotate(-25 295 254)">
+        <path class="cover-globe__orbit" d="M12 254a283 78 0 0 0 566 0" pathLength="1" fill="none" stroke="#df7651" stroke-width="1.55" />
+      </g>
+      <circle class="cover-globe__pulse" cx={madrid.x} cy={madrid.y} r="11" fill="none" stroke="#fff4dd" stroke-width="1.7" />
+      <path class="cover-globe__leader" d={`M${madrid.x} ${madrid.y}L456 87h30`} pathLength="1" fill="none" stroke="#182f27" stroke-width="2.6" />
+      <path class="cover-globe__leader" d={`M${madrid.x} ${madrid.y}L456 87h30`} pathLength="1" fill="none" stroke="#f6e8cd" stroke-width="1.1" />
+      <circle cx={madrid.x} cy={madrid.y} r="4.25" fill="#be462b" stroke="#fff4dd" stroke-width="1.8" />
+      <g class="cover-globe__callout">
+        <rect x="483" y="74" width="104" height="26" rx="1" fill="#f8f6ef" stroke="#98a190" stroke-width=".8" />
+        <text x="535" y="91" text-anchor="middle" fill="#293d31" class="cover-globe__label">Madrid, Spain</text>
+      </g>
+    </svg>
+    <div class="cover-globe__live" id="world-picker" hidden>
+      <canvas tabindex="0" role="img" aria-label="Interactive world globe with published country editions" aria-describedby="world-picker-help"></canvas>
+      <span class="cover-globe__hint" id="world-picker-help"><span class="cover-globe__pointer-hint">Drag or use the arrow keys to rotate. Select a highlighted country.</span><span class="cover-globe__touch-hint">Swipe sideways to rotate. Pinch to zoom. Tap a highlighted country.</span></span>
+    </div>
+  </div>
+  <figcaption class="cover-globe__caption">
+    <span class="cover-globe__credit">Orthographic projection · <a href="https://www.naturalearthdata.com/">Natural Earth</a><span class="cover-globe__imagery-credit"> · <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA imagery</a></span></span>
+    <button class="cover-globe__toggle" type="button" aria-controls="world-picker" aria-expanded="false" hidden>Explore the globe</button>
+    <button class="cover-globe__replay" type="button" aria-label="Replay globe animation" hidden>
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5.5A5.25 5.25 0 1 1 2.8 10M3 2v3.8h3.8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      Replay animation
+    </button>
+  </figcaption>
+  <span class="cover-globe__status" role="status"></span>
+</figure>
+
+<script>
+  const figure = document.querySelector<HTMLElement>('.cover-globe');
+  const video = figure?.querySelector<HTMLVideoElement>('video');
+  const replay = figure?.querySelector<HTMLButtonElement>('.cover-globe__replay');
+  const source = video?.dataset.src;
+  if (figure && video && replay && source && video.canPlayType('video/mp4')) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = (navigator as Navigator & { connection?: { saveData: boolean } }).connection;
+
+    const showStill = () => {
+      video.pause();
+      delete figure.dataset.phase;
+    };
+
+    const play = () => {
+      if (motion.matches || figure.hasAttribute('data-interactive')) return;
+      if (!video.hasAttribute('src')) video.src = source;
+      video.currentTime = 0;
+      video.play().catch(() => {
+        if (video.paused) showStill();
+      });
+    };
+
+    video.addEventListener('playing', () => { figure.dataset.phase = 'forming'; });
+    video.addEventListener('ended', () => { figure.dataset.phase = 'locating'; });
+    video.addEventListener('error', () => {
+      showStill();
+      replay.hidden = true;
+    });
+    replay.addEventListener('click', play);
+    motion.addEventListener('change', () => {
+      replay.hidden = motion.matches;
+      if (motion.matches) showStill();
+    });
+    replay.hidden = motion.matches;
+    if (!motion.matches && !connection?.saveData) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          play();
+        }
+      });
+      observer.observe(figure);
+    }
+  }
+</script>
+<script>
+  import '../scripts/globe/cover-picker';
+</script>
