@@ -35,11 +35,3 @@ documentacion/
 README.md
 CHANGELOG.md
 ```
-
-## Actualizaciones
-
-Al incorporar una nueva publicación del INE, genera los JSON con el esquema que utiliza `assets/atlas.js` y revisa conjuntamente los índices de año, las etiquetas y la cobertura. Los JSON no son CSV originales: son matrices compactas codificadas para el motor. No sustituyas un JSON por un CSV ni añadas un año simplemente renombrando un archivo. Actualiza la metodología, el pie de página, el historial y el manifiesto de integridad; comprueba los resultados contra los totales oficiales antes de publicar. Las modificaciones en `main` mantienen la misma URL de GitHub Pages.
-
-## Fuentes y reutilización
-
-Consulta [Metodología](documentacion/metodologia.md) para el inventario de tablas y cartografía, atribución y condiciones de reutilización. La cartografía es una obra derivada de datos IGN/CNIG y MAPA. No se ha asignado una licencia propia al código del proyecto: el responsable del repositorio puede decidir cómo licenciarlo. Las condiciones de reutilización de las fuentes originales se mantienen.
